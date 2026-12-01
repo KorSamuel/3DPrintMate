@@ -1,6 +1,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrintMate</title>
+<title>PrintMate · 3D 프린팅 출력 문제 해결과 원가 계산</title>
+<meta name="description" content="사진과 증상으로 3D 프린팅 출력 실패 원인을 찾고, 커뮤니티 해결 사례와 원가 계산, 출력 준비 체크리스트를 한곳에서 쓰는 웹 앱 프로토타입">
+<meta name="theme-color" content="#21242E">
+<link rel="icon" type="image/png" href="printmate-assets/printmate-icon.png">
+<link rel="apple-touch-icon" href="printmate-assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PrintMate">
+<meta property="og:description" content="사진과 증상으로 3D 프린팅 출력 실패 원인을 찾고, 해결 사례·원가 계산·출력 준비까지 한곳에서">
+<meta property="og:image" content="https://korsamuel.github.io/3DPrintMate/printmate-assets/og-image.jpg">
+<meta property="og:url" content="https://korsamuel.github.io/3DPrintMate/printmate-app.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="printmate-assets/fonts/NanumSquareNeo-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Font: NanumSquare Neo (variable, wght 100–900) for every text style. Subset to KS X 1001 Hangul + Latin + symbols. */
@@ -26,6 +36,7 @@
 }
 
 html,body{height:100%}
+body{word-break:keep-all;overflow-wrap:break-word}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--link)}
 *{box-sizing:border-box}
@@ -651,8 +662,8 @@ const MAT = {
   ASA:{nozzle:'240–260',bed:'90–110',fan:'0–30%',enc:'필수',dry:'80℃ · 4h',price:32000,note:'자외선에 강해 야외 부품에 적합해요. ABS와 같은 들뜸 대책이 필요해요.'},
   TPU:{nozzle:'210–230',bed:'30–50',fan:'50–100%',enc:'열어두기',dry:'55℃ · 8h',price:38000,note:'유연 소재라 느리게 출력해야 해요. 리트랙션은 최소로 줄이세요.'}
 };
-const IMG = {spaghetti:'printmate-assets/spaghetti.jpg',underext:'printmate-assets/underext.jpg',extruder:'printmate-assets/extruder.jpg',
-  stringingClips:'printmate-assets/stringing-clips.jpg',gearCube:'printmate-assets/gear-cube.jpg',brackets:'printmate-assets/brackets.jpg',absWarp:'printmate-assets/abs-warp.jpg',firstLayer:'printmate-assets/first-layer.jpg',spiralVase:'printmate-assets/spiral-vase.jpg',layerShift:'printmate-assets/layer-shift.jpg',asaHousing:'printmate-assets/asa-housing.jpg',tpuTangle:'printmate-assets/tpu-tangle.jpg',thinWallGaps:'printmate-assets/thin-wall-gaps.jpg',heatCreep:'printmate-assets/heat-creep.jpg',tugboat:'printmate-assets/tugboat.jpg'};
+const IMG = {spaghetti:'printmate-assets/spaghetti.webp',underext:'printmate-assets/underext.webp',extruder:'printmate-assets/extruder.webp',
+  stringingClips:'printmate-assets/stringing-clips.webp',gearCube:'printmate-assets/gear-cube.webp',brackets:'printmate-assets/brackets.webp',absWarp:'printmate-assets/abs-warp.webp',firstLayer:'printmate-assets/first-layer.webp',spiralVase:'printmate-assets/spiral-vase.webp',layerShift:'printmate-assets/layer-shift.webp',asaHousing:'printmate-assets/asa-housing.webp',tpuTangle:'printmate-assets/tpu-tangle.webp',thinWallGaps:'printmate-assets/thin-wall-gaps.webp',heatCreep:'printmate-assets/heat-creep.webp',tugboat:'printmate-assets/tugboat.webp'};
 const SYM = {
   spaghetti:{label:'실 뭉치(스파게티)가 됐어요',hint:'출력물이 떨어지고 공중에 실을 뿜어요',img:IMG.spaghetti,causes:[
     {t:'출력 도중 출력물이 바닥에서 떨어짐',w:3,fix:'첫 층 접착부터 점검하세요. 베드를 IPA로 닦고 브림 5mm를 추가하세요.'},
