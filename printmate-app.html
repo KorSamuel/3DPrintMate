@@ -1,13 +1,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrintMate · 3D 프린팅 출력 문제 해결과 원가 계산</title>
-<meta name="description" content="사진과 증상으로 3D 프린팅 출력 실패 원인을 찾고, 커뮤니티 해결 사례와 원가 계산, 출력 준비 체크리스트를 한곳에서 쓰는 웹 앱 프로토타입">
+<title>PrintMate · 내 출력을 기억하는 3D 프린팅 코치</title>
+<meta name="description" content="내 프린터와 출력 기록을 기억해 두고, 문제가 생기면 내 성공 기록과 같은 기종 해결 사례를 근거로 원인을 찾아 주는 3D 프린팅 코치 (웹 앱 프로토타입)">
 <meta name="theme-color" content="#21242E">
 <link rel="icon" type="image/png" href="printmate-assets/printmate-icon.png">
 <link rel="apple-touch-icon" href="printmate-assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PrintMate">
-<meta property="og:description" content="사진과 증상으로 3D 프린팅 출력 실패 원인을 찾고, 해결 사례·원가 계산·출력 준비까지 한곳에서">
+<meta property="og:description" content="내 출력 기록을 기억해 두고, 문제가 생기면 내 성공 설정과 비교해 원인을 찾아 주는 3D 프린팅 코치">
 <meta property="og:image" content="https://korsamuel.github.io/3DPrintMate/printmate-assets/og-image.jpg">
 <meta property="og:url" content="https://korsamuel.github.io/3DPrintMate/printmate-app.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,6 +36,31 @@
 }
 
 html,body{height:100%}
+.logsum{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.loglist{display:flex;flex-direction:column}
+.logrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);text-align:left;width:100%}
+.logrow img,.logrow .ph{width:48px;height:48px;border-radius:var(--r-md);object-fit:cover;flex:none;background:var(--sunk);display:grid;place-items:center;color:var(--muted)}
+.logrow > span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}
+.logrow small{color:var(--muted);font-size:12px}
+.logrow.sm{border-top:0;padding:4px 0}.logrow.sm img,.logrow.sm .ph{width:40px;height:40px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mem{border-top:3px solid var(--accent)}
+.memrow{display:flex;flex-direction:column;gap:6px}
+.memdiff{display:flex;flex-direction:column;gap:6px;background:var(--warn-soft);border-radius:var(--r-md);padding:10px 12px;font-size:14px}
+.interest .icols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.interest .icols{grid-template-columns:1fr}}
+.iax{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:var(--r-md);padding:12px}
+.ilab{font-size:12.5px;color:var(--muted);font-weight:700}.ilab i{font-style:normal;font-weight:500;margin-left:4px;color:var(--faint)}
+.iax > b{font-size:17px}.iax .mini-btn{align-self:flex-start}
+.ibar{display:grid;grid-template-columns:1fr 70px 22px;align-items:center;gap:8px;font-size:13px}
+.ibar em{font-style:normal;font-size:11px;color:var(--accent-text)}
+.ibar i{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}.ibar i b{display:block;height:100%;background:var(--accent)}
+.isig{display:flex;gap:8px;align-items:flex-start;font-size:13px}.isig span{display:flex;flex-direction:column}.isig small{color:var(--muted)}
+.ideagrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.ideagrid{display:flex;overflow-x:auto;scrollbar-width:none}.idea{flex:0 0 220px}}
+.idea{background:var(--surface);border-radius:var(--r-md);overflow:hidden;text-align:left;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.idea .ib{display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px;font-size:14px}
+.iwhy{display:flex;align-items:center;gap:4px;color:var(--accent-text)!important;font-weight:600}
 body{word-break:keep-all;overflow-wrap:break-word}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--link)}
@@ -724,19 +749,19 @@ const SEED = [
    problem:'케이블 클립 여러 개를 한 판에 뽑으면 사이사이에 머리카락 같은 실이 잔뜩 생겼어요.',cause:'개봉한 지 3주 된 필라멘트가 습기를 먹었고, 노즐 온도도 높았어요.',solution:'65℃로 8시간 건조한 뒤 노즐 온도를 245℃에서 235℃로 내리고 리트랙션을 0.8mm로 늘렸어요.',settings:[['노즐','235℃'],['리트랙션','0.8mm'],['이동 속도','300mm/s'],['건조','65℃ · 8h']]},
   {id:'c8',type:'case',fixes:[0],title:'밤새 출력했더니 스파게티 뭉치, 원인은 들뜬 바닥',author:'night_shift',printer:'A1 mini',mat:'PLA',sym:'spaghetti',likes:466,solved:41,img:IMG.spaghetti,h:250,
    problem:'자기 전에 건 타워 모델이 아침에 보니 실 뭉치로 변해 있었어요.',cause:'중간쯤 출력물이 바닥에서 떨어져 노즐이 허공에 계속 압출했어요. 바닥 면적이 좁은 모델이었어요.',solution:'브림 6mm를 추가하고 베드를 IPA로 닦았어요. 긴 출력은 스파게티 감지(AI 모니터링)를 켜 두어요.',settings:[['브림','6mm'],['베드','65℃'],['첫 층 속도','25mm/s'],['감지','스파게티 감지 켜기']]},
-  {id:'m1',type:'model',title:'프린트 인 플레이스 기어 큐브',author:'gearhead',printer:'P1S',mat:'PLA',likes:637,img:IMG.gearCube,shape:'gear',color:'#E8833A',bg:'#F6EBDD',h:200,
+  {id:'m1',kind:'figure',stl:1,saves:212,days:3,type:'model',title:'프린트 인 플레이스 기어 큐브',author:'gearhead',printer:'P1S',mat:'PLA',likes:637,img:IMG.gearCube,shape:'gear',color:'#E8833A',bg:'#F6EBDD',h:200,
    desc:'조립 없이 한 번에 출력되는 회전 기어 큐브. 공차 0.3mm 기준으로 설계했어요.',settings:[['소재','PLA'],['레이어','0.16mm'],['인필','15%'],['서포트','필요 없음'],['예상 시간','2h 40m'],['사용량','46g']]},
-  {id:'k1',type:'collab',title:'PETG 브래킷 200개 소량 외주 구해요 (2주 납기)',author:'한빛목공',printer:'—',mat:'PETG',likes:58,img:IMG.brackets,shape:'bracket',color:'#5B6770',bg:'#E7EAEC',h:190,
+  {id:'k1',kind:'part',days:2,type:'collab',title:'PETG 브래킷 200개 소량 외주 구해요 (2주 납기)',author:'한빛목공',printer:'—',mat:'PETG',likes:58,img:IMG.brackets,shape:'bracket',color:'#5B6770',bg:'#E7EAEC',h:190,
    desc:'원목 선반에 들어가는 고정 브래킷입니다. 도면과 STL 있어요. 서울 성수 근처 직접 수령 가능하면 좋아요.',settings:[['수량','200개'],['소재','PETG 블랙'],['납기','2주'],['지역','서울 성동구'],['개당 사용량','18g'],['개당 시간','35m']],qty:200,grams:18,hours:0.58},
   {id:'c2',type:'case',fixes:[0,1,2],title:'ABS 모서리 들뜸, 챔버 예열과 브림 8mm로 잡았어요',author:'abs_or_die',printer:'P1S',mat:'ABS',sym:'warping',likes:357,solved:29,img:IMG.absWarp,shape:'warp',color:'#D9534F',bg:'#F5E4E2',h:200,
    problem:'150mm 길이 하우징 양쪽 끝이 3mm 넘게 들떴어요.',cause:'문을 열어 둔 상태였고 팬이 40%로 돌고 있었어요.',solution:'문을 닫고 베드 100℃로 10분 챔버 예열, 팬 10%, 브림 8mm를 추가했어요.',settings:[['베드','100℃'],['팬','10%'],['브림','8mm'],['챔버 예열','10분']]},
   {id:'c3',type:'case',fixes:[1],title:'첫 층이 안 붙던 이유는 손자국이었어요',author:'newbie_maker',printer:'A1',mat:'PLA',sym:'adhesion',likes:288,solved:54,img:IMG.firstLayer,shape:'lift',color:'#3FAE63',bg:'#E4F2E6',h:180,
    problem:'출력 시작 1분 만에 첫 줄이 노즐에 말려 올라왔어요. 레벨링은 매번 했어요.',cause:'판을 꺼낼 때 손으로 잡은 자리에 유분이 남아 있었어요.',solution:'주방세제로 판을 씻고 말린 뒤 IPA로 마무리했어요. 이후로는 가장자리만 잡아요.',settings:[['베드','60℃'],['첫 층 속도','30mm/s'],['청소','세제 → IPA']]},
-  {id:'m2',type:'model',title:'나선 꽃병 (꽃병 모드 전용)',author:'vase_mode',printer:'A1',mat:'PLA',likes:521,img:IMG.spiralVase,shape:'vase',color:'#8E6CCF',bg:'#ECE6F5',h:250,
+  {id:'m2',kind:'home',stl:1,saves:96,days:21,type:'model',title:'나선 꽃병 (꽃병 모드 전용)',author:'vase_mode',printer:'A1',mat:'PLA',likes:521,img:IMG.spiralVase,shape:'vase',color:'#8E6CCF',bg:'#ECE6F5',h:250,
    desc:'벽 한 겹으로 출력하는 꽃병. 실크 PLA로 뽑으면 광택이 예뻐요. 물은 담지 마세요.',settings:[['소재','PLA (실크 추천)'],['모드','Spiral vase'],['노즐','0.6mm 추천'],['예상 시간','1h 50m'],['사용량','62g']]},
   {id:'c4',type:'case',fixes:[0,1],title:'K1 고속 출력 중 층 밀림, 벨트 장력 조정',author:'speedrun3d',printer:'K1',mat:'PLA',sym:'layershift',likes:196,solved:17,img:IMG.layerShift,shape:'shift',color:'#4A86E8',bg:'#E3ECF8',h:200,
    problem:'높이 40mm쯤에서 출력물이 Y축 방향으로 2mm 밀렸어요.',cause:'Y축 벨트가 느슨해져 고가속 구간에서 이가 건너뛰었어요.',solution:'벨트 장력을 재조정하고 가속도를 20,000에서 12,000mm/s²로 낮췄어요.',settings:[['가속도','12,000mm/s²'],['Z-hop','0.4mm'],['벨트','장력 재조정']]},
-  {id:'k2',type:'collab',title:'ASA 시제품 하우징 출력 파트너 찾습니다',author:'메디팩토리',printer:'—',mat:'ASA',likes:41,img:IMG.asaHousing,shape:'box',color:'#E4B33B',bg:'#F5EEDC',h:180,
+  {id:'k2',kind:'proto',days:9,type:'collab',title:'ASA 시제품 하우징 출력 파트너 찾습니다',author:'메디팩토리',printer:'—',mat:'ASA',likes:41,img:IMG.asaHousing,shape:'box',color:'#E4B33B',bg:'#F5EEDC',h:180,
    desc:'야외용 센서 하우징 시제품 10세트. 표면 후가공(샌딩)까지 가능하신 분을 찾아요. 반복 발주 예정이에요.',settings:[['수량','10세트'],['소재','ASA 화이트'],['납기','3주'],['지역','경기 성남'],['세트당 사용량','140g'],['세트당 시간','7h']],qty:10,grams:140,hours:7},
   {id:'c5',type:'case',fixes:[1],title:'TPU가 익스트루더에서 엉킴, 속도 25mm/s로 해결',author:'flex_lab',printer:'P1S',mat:'TPU',sym:'clog',likes:143,solved:12,img:IMG.tpuTangle,shape:'clog',color:'#E8833A',bg:'#F7EBE0',h:210,
    problem:'폰 케이스 출력 중 압출이 멈추고 기어에서 딸깍 소리가 났어요.',cause:'기본 프로파일 속도가 TPU에는 너무 빨라 필라멘트가 기어 사이에서 꺾였어요.',solution:'출력 속도 25mm/s, 리트랙션 끄기, AMS를 거치지 않고 외부 스풀로 직결했어요.',settings:[['속도','25mm/s'],['리트랙션','끄기'],['급지','외부 스풀']]},
@@ -744,7 +769,7 @@ const SEED = [
    problem:'꽃병 벽 사이로 빛이 비치고 군데군데 구멍이 났어요.',cause:'유량 비율이 0.92로 낮게 잡혀 있었어요.',solution:'유량 보정 테스트를 출력해 0.98로 맞추고, 노즐 온도를 240℃로 올렸어요.',settings:[['유량','0.98'],['노즐','240℃'],['벽 선 수','3']]},
   {id:'c7',type:'case',fixes:[0],title:'X1C에서 PLA 압출이 멈춤, 원인은 챔버 열',author:'closed_door',printer:'X1C',mat:'PLA',sym:'clog',likes:221,solved:26,img:IMG.heatCreep,shape:'clog',color:'#4A86E8',bg:'#E3ECF8',h:200,
    problem:'여름에 긴 출력을 하면 2시간쯤 지나 압출이 끊겼어요.',cause:'문과 상단 덮개를 닫은 채 PLA를 출력해 히트브레이크까지 열이 올라왔어요.',solution:'상단 유리 덮개를 열고 출력했어요. 이후 같은 증상이 없어요.',settings:[['덮개','상단 개방'],['챔버','35℃ 이하'],['노즐','215℃']]},
-  {id:'m3',type:'model',title:'보트 캘리브레이션 모델',author:'calibrate_me',printer:'A1 mini',mat:'PLA',likes:298,img:IMG.tugboat,shape:'boat',color:'#D9534F',bg:'#F5E4E2',h:190,
+  {id:'m3',kind:'part',stl:1,saves:41,days:60,type:'model',title:'보트 캘리브레이션 모델',author:'calibrate_me',printer:'A1 mini',mat:'PLA',likes:298,img:IMG.tugboat,shape:'boat',color:'#D9534F',bg:'#F5E4E2',h:190,
    desc:'오버행, 브릿지, 작은 구멍을 한 번에 점검하는 테스트 모델. 새 소재를 쓰기 전에 뽑아 보세요.',settings:[['소재','PLA'],['레이어','0.2mm'],['인필','10%'],['예상 시간','45m'],['사용량','14g']]}
 ];
 
@@ -756,8 +781,143 @@ function load(){ let s={}; try{ s = JSON.parse(localStorage.getItem(KEY)) || {};
     printers:[{id:'p1',name:'3DP-039-620',model:'A1 mini'},{id:'p2',name:'작업실 P1S',model:'P1S'}],activePrinter:'p1',
     diag:{printer:'A1 mini',mat:'PLA',sym:null,ran:false,done:{}},
     cost:{mat:'PLA',kg:22000,g:120,h:6.5,qty:1,w:350,kwh:130,dev:800000,life:5000,min:20,wage:15000,fail:10,margin:30},
-    prepMat:'PLA',biz:{},docs:[]}, s); }
+    prepMat:'PLA',biz:{},docs:[],logs:null}, s); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+
+/* ---------- memory: print log + interests (week 13 · professor feedback) ----------
+   PrintMate doesn't "train a model". It remembers the user's own context: profile (purpose · kinds),
+   print log (successes too, with photo + material + settings), coaching history, and behavior signals. */
+const KINDS = [['figure','피규어·장난감'],['part','기능 부품'],['proto','시제품·케이스'],['home','생활용품']];
+const PURPOSES = [['hobby','취미'],['dev','시제품 개발'],['biz','소량 판매·외주'],['edu','교육·과제']];
+const DAY = 864e5;
+function demoLogs(){ const now = Date.now(); return [
+  {id:'l1',ts:now-1*DAY,title:'케이블 클립 6개',mat:'PETG',kind:'part',ok:false,sym:'stringing',noz:245,bed:80,speed:200,img:IMG.stringingClips,memo:'클립 사이사이 거미줄. 스풀 개봉 3주째',demo:1},
+  {id:'l2',ts:now-4*DAY,title:'선반 브래킷 20개',mat:'PETG',kind:'part',ok:true,noz:235,bed:75,speed:180,img:IMG.brackets,memo:'65℃ 8시간 건조 후 출력. 깔끔함',demo:1},
+  {id:'l3',ts:now-6*DAY,title:'고정 브래킷 시험 출력',mat:'PETG',kind:'part',ok:true,noz:235,bed:75,speed:180,img:IMG.brackets,demo:1},
+  {id:'l4',ts:now-9*DAY,title:'기어 큐브',mat:'PLA',kind:'figure',ok:true,noz:215,bed:60,speed:250,img:IMG.gearCube,demo:1},
+  {id:'l5',ts:now-13*DAY,title:'나선 꽃병',mat:'PLA',kind:'home',ok:true,noz:210,bed:60,speed:150,img:IMG.spiralVase,demo:1},
+  {id:'l6',ts:now-16*DAY,title:'예인선 캘리브레이션',mat:'PLA',kind:'part',ok:true,noz:220,bed:60,speed:250,img:IMG.tugboat,demo:1}]; }
+const logsOf = () => st.logs || (st.logs = demoLogs());
+const kindName = k => (KINDS.find(x=>x[0]===k)||['',k])[1];
+const purposeOf = () => (st.profile&&st.profile.purpose) || ((st.profile&&st.profile.uses||[]).includes('biz')?'biz':(st.profile&&st.profile.uses||[]).includes('edu')?'edu':null);
+const profUses = () => { const u = ((st.profile&&st.profile.uses)||[]).slice(), pu = purposeOf(); if(pu==='biz'||pu==='edu') u.push(pu); return u; };
+const logDate = ts => new Date(ts).toLocaleDateString('ko-KR',{month:'short',day:'numeric'});
+const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : 0;
+// what PrintMate infers from the log + behavior; every value says where it came from
+function interests(){
+  const logs = logsOf(), cnt = {};
+  logs.forEach(l=>{ cnt[l.kind]=(cnt[l.kind]||0)+1; });
+  const chosen = (st.profile&&st.profile.uses||[]).filter(k=>KINDS.some(x=>x[0]===k));
+  const kinds = KINDS.map(([k,l])=>({k,l,n:cnt[k]||0,chosen:chosen.includes(k)})).filter(x=>x.n||x.chosen).sort((a,b)=>b.n-a.n||b.chosen-a.chosen);
+  const saved = allPosts().filter(p=>st.saved[p.id]), byType = {}; saved.forEach(p=>{ byType[p.type]=(byType[p.type]||0)+1; });
+  const signals = [];
+  if(st.quotes.length) signals.push(['cost',`견적 ${st.quotes.length}건 저장`,'판매·외주에 관심']);
+  if(byType.collab) signals.push(['community',`협업·외주 글 ${byType.collab}개 저장`,'판매·외주에 관심']);
+  if(byType.model) signals.push(['community',`모델 글 ${byType.model}개 저장`,'새 아이템 탐색']);
+  if(byType.case) signals.push(['fix',`해결 사례 ${byType.case}개 저장`,'문제 해결 학습']);
+  const myCoach = st.coachLog.length; if(myCoach) signals.push(['spark',`코칭 ${myCoach}회 · 피드백 남김`,'진단 순위에 반영']);
+  const bizSignal = signals.some(x=>x[2]==='판매·외주에 관심');
+  return {kinds, top:kinds[0], signals, bizSignal, purpose:purposeOf(), logs};
+}
+function unitCostOf(g, h){ const c = st.cost, n = k => Math.max(0, Number(c[k])||0);
+  const sub = g/1000*n('kg') + n('w')/1000*h*n('kwh') + (n('life')?n('dev')/n('life')*h:0) + n('min')/60*n('wage');
+  return sub*(1+n('fail')/100); }
+const hoursOf = str => { const m = String(str||'').match(/(\d+)h(?:\s*(\d+)m)?|(\d+)m/); return m ? (m[1]? +m[1] + (+m[2]||0)/60 : +m[3]/60) : 0; };
+// "clever idea" made operational: reproducible (file + settings shared) · high save rate · recent — at least 2 of 3, ranked by fit with my interests
+function ideaPicks(){
+  const me = interests(), kinds = me.kinds.map(x=>x.k);
+  return allPosts().filter(p=>p.type==='model'||p.type==='collab').map(p=>{
+    const rep = !!p.stl && (p.settings||[]).length>=4, rate = p.saves&&likeCount(p) ? p.saves/likeCount(p) : 0, fresh = p.days!=null && p.days<=14;
+    const crit = [['재현 가능',rep,'파일·설정 공개'],['저장률 높음',rate>=.25,`저장률 ${Math.round(rate*100)}%`],['최근 글',fresh,p.days!=null?`${p.days}일 전`:'']];
+    const passed = crit.filter(c=>c[1]).length, fitKind = kinds.indexOf(p.kind), fitBiz = p.type==='collab' && (me.purpose==='biz'||me.bizSignal);
+    const why = fitBiz ? '판매·외주 관심과 맞아요' : fitKind>=0 ? `내가 자주 출력하는 '${kindName(p.kind)}' 종류예요` : '';
+    return {p, crit, passed, why, score: passed + (fitKind===0?3:fitKind>0?2:0) + (fitBiz?3:0)};
+  }).filter(x=>x.passed>=2 || x.why).sort((a,b)=>b.score-a.score).slice(0,3);
+}
+// diagnosis evidence from my own log: compare against my successful prints with the same material
+function memoryFor(d){
+  const logs = logsOf(), ok = logs.filter(l=>l.ok && l.mat===d.mat), fails = logs.filter(l=>!l.ok && l.sym===d.sym);
+  const lastFail = logs.filter(l=>!l.ok && l.mat===d.mat).sort((a,b)=>b.ts-a.ts)[0];
+  const base = ok.length ? {noz:Math.round(avg(ok.map(l=>+l.noz||0))), bed:Math.round(avg(ok.map(l=>+l.bed||0))), speed:Math.round(avg(ok.map(l=>+l.speed||0)))} : null;
+  const diffs = [];
+  if(base && lastFail){
+    const dn = (+lastFail.noz||0)-base.noz, db = (+lastFail.bed||0)-base.bed, dsp = (+lastFail.speed||0)-base.speed;
+    if(Math.abs(dn)>=5) diffs.push({k:'noz', txt:`노즐 ${dn>0?'+':''}${dn}℃`, hint: dn>0?/온도가 높/:/온도가 낮|온도 부족/});
+    if(Math.abs(db)>=5) diffs.push({k:'bed', txt:`베드 ${db>0?'+':''}${db}℃`, hint: db>0?/베드 온도가 높/:/베드 온도/});
+    if(Math.abs(dsp)>=20) diffs.push({k:'speed', txt:`속도 ${dsp>0?'+':''}${dsp}mm/s`, hint: dsp>0?/속도 대비|속도·가속|속도가 너무|속도 과다/:/이동 속도가 느림/});
+  }
+  const past = st.coachLog.filter(l=>l.sym===d.sym).concat(histRecords().filter(l=>l.demo && l.sym===d.sym)).slice(0,2);
+  return {ok, fails, lastFail, base, diffs, past, n: ok.length + fails.length + past.length};
+}
+function memoryHTML(d){
+  const m = memoryFor(d), causes = SYM[d.sym].causes;
+  if(!m.n) return `<div class="card sec mem"><div class="sechead"><h2 style="display:flex;align-items:center;gap:6px">${ic('prep','sm')}내 출력 기록에서 찾은 근거</h2></div>
+    <p class="small muted" style="margin:0">아직 ${esc(d.mat)} 출력 기록이 없어요. 성공한 출력도 기록해 두면, 다음에 문제가 생겼을 때 내 성공 설정과 비교해서 진단해요.</p>
+    <button class="btn ghost" data-logadd="${esc(d.mat)}" style="align-self:flex-start">${ic('plus','sm')}출력 기록 남기기</button></div>`;
+  const related = m.diffs.map(x=>{ const i = causes.findIndex(c=>x.hint.test(c.t)); return i>=0 ? {x, c:causes[i]} : {x}; });
+  return `<div class="card sec mem">
+    <div class="sechead"><h2 style="display:flex;align-items:center;gap:6px">${ic('prep','sm')}내 출력 기록에서 찾은 근거</h2><span class="tag ok">기록 ${m.n}건 반영</span></div>
+    ${m.base?`<div class="memrow"><span class="note">같은 ${esc(d.mat)}로 <b>성공한 출력 ${m.ok.length}건</b>의 평균 설정</span>
+      <div class="matgrid"><div><small>노즐</small><b>${m.base.noz}℃</b></div><div><small>베드</small><b>${m.base.bed}℃</b></div><div><small>속도</small><b>${m.base.speed}</b></div></div></div>`:''}
+    ${m.lastFail && m.diffs.length?`<div class="memdiff"><b>${esc(logDate(m.lastFail.ts))} 실패한 '${esc(m.lastFail.title)}': 성공 평균보다 ${m.diffs.map(x=>`<span class="tag bad">${esc(x.txt)}</span>`).join(' ')}</b>
+      ${related.filter(r=>r.c).map(r=>`<span class="note">→ '${esc(r.c.t)}' 원인과 관련 있어 보여요. 먼저 성공했을 때 설정(${r.x.k==='noz'?m.base.noz+'℃':r.x.k==='bed'?m.base.bed+'℃':m.base.speed+'mm/s'})으로 되돌려 보세요.</span>`).join('')}</div>`:''}
+    ${m.fails.length?`<div class="memrow"><span class="note">이 증상은 전에도 있었어요</span>${m.fails.slice(0,2).map(l=>`<button class="logrow sm" data-log="${l.id}">${l.img?`<img src="${l.img}" alt="">`:`<span class="ph">${ic('camera','sm')}</span>`}<span><b>${esc(l.title)}</b><small>${esc(logDate(l.ts))} · ${esc(l.mat)} · 노즐 ${esc(l.noz)}℃</small></span></button>`).join('')}</div>`:''}
+    ${m.past.length?`<div class="memrow"><span class="note">지난 코칭 결과</span>${m.past.map(l=>`<div class="small">${esc(histDate(l))} · ${esc((RATINGS.find(r=>r[0]===l.rating)||['',''])[1])} · ${esc((l.applied||[]).concat((l.fixes||[]).map(f=>f.t)).slice(0,2).join(', '))}</div>`).join('')}</div>`:''}
+    <p class="note" style="margin:0">PrintMate는 모델을 다시 학습시키지 않아요. 내 프린터·출력 기록·코칭 결과를 기억해 두고 진단할 때 근거로 꺼내 써요.</p>
+  </div>`;
+}
+let logDraft = null;
+function logFormHTML(){ const c = logDraft, m = MAT[c.mat];
+  return `<div class="sheethead"><h2>출력 기록 남기기</h2><button class="x" data-close aria-label="닫기">${ic('x','sm')}</button></div>
+  <p class="note" style="margin:0">성공한 출력도 남겨 두면 다음에 문제가 생겼을 때 <b>내 성공 설정과 비교</b>해서 진단해요. 30초면 돼요.</p>
+  <label class="photo" for="logImg">${c.img?`<img src="${c.img}" alt="출력물 사진">`:`<span class="ph">${ic('camera')}</span>`}<span><b style="font-size:14px">${c.img?'사진을 바꾸려면 누르세요':'출력물 사진 (선택)'}</b><br><span class="note">사진은 이 기기에만 저장돼요</span></span></label>
+  <input id="logImg" type="file" accept="image/*" hidden>
+  <label class="f">무엇을 출력했나요<input class="inp" id="logTitle" maxlength="40" value="${esc(c.title)}" placeholder="예: 케이블 클립 6개"></label>
+  <div class="f">결과<div class="seg" role="group"><button data-lok="1" aria-pressed="${c.ok}">성공</button><button data-lok="0" aria-pressed="${!c.ok}">실패</button></div></div>
+  ${c.ok?'':`<div class="f">어떤 문제였나요<div class="chips">${Object.keys(SYM).map(k=>`<button class="chip" data-lsym="${k}" aria-pressed="${c.sym===k}">${SHORT[k]}</button>`).join('')}</div></div>`}
+  <div class="f">소재<div class="chips">${Object.keys(MAT).map(k=>`<button class="chip" data-lmat="${k}" aria-pressed="${c.mat===k}">${k}</button>`).join('')}</div></div>
+  <div class="f">종류<div class="chips">${KINDS.map(([k,l])=>`<button class="chip" data-lkind="${k}" aria-pressed="${c.kind===k}">${l}</button>`).join('')}</div></div>
+  <div class="grid3"><label class="f">노즐 ℃<input class="inp mono" id="logNoz" inputmode="numeric" value="${esc(c.noz)}"></label><label class="f">베드 ℃<input class="inp mono" id="logBed" inputmode="numeric" value="${esc(c.bed)}"></label><label class="f">속도 mm/s<input class="inp mono" id="logSpd" inputmode="numeric" value="${esc(c.speed)}"></label></div>
+  <p class="note" style="margin:-6px 0 0">${esc(c.mat)} 권장: 노즐 ${m.nozzle}℃ · 베드 ${m.bed}℃</p>
+  <label class="f">메모 (선택)<input class="inp" id="logMemo" maxlength="80" value="${esc(c.memo||'')}" placeholder="예: 건조 후 출력, 브림 5mm"></label>
+  <div class="btnrow"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="logSave">${c.ok?'기록 저장':'기록하고 진단하기'}</button></div>`; }
+function openLogForm(mat){ const last = logsOf().find(l=>l.mat===(mat||st.prepMat)), M = MAT[mat||st.prepMat], mid = r => { const [a,b]=String(r).split('–').map(Number); return b?Math.round((a+b)/2):a; };
+  logDraft = {title:'', ok:true, sym:null, mat:mat||st.prepMat, kind:(interests().top||{k:'part'}).k, noz:last?last.noz:mid(M.nozzle), bed:last?last.bed:mid(M.bed), speed:last?last.speed:200, img:'', memo:''};
+  openSheet(logFormHTML()); }
+function readLogInputs(){ const v = id => { const e=$('#'+id); return e?e.value:''; };
+  Object.assign(logDraft,{title:v('logTitle'), noz:v('logNoz'), bed:v('logBed'), speed:v('logSpd'), memo:v('logMemo')}); }
+function openLog(id){ const l = logsOf().find(x=>x.id===id); if(!l) return;
+  openSheet(`<div class="sheethead"><h2>${esc(l.title)}</h2><button class="x" data-close aria-label="닫기">${ic('x','sm')}</button></div>
+  ${l.img?`<img src="${l.img}" alt="${esc(l.title)} 사진" style="width:100%;max-height:260px;object-fit:cover;border-radius:var(--r-md)">`:''}
+  <div class="chips"><span class="tag ${l.ok?'ok':'bad'}">${l.ok?'성공':'실패 · '+esc(SHORT[l.sym]||'')}</span><span class="tag">${esc(l.mat)}</span><span class="tag">${esc(kindName(l.kind))}</span><span class="tag">${esc(logDate(l.ts))}</span>${l.demo?'<span class="tag info">예시 기록</span>':''}</div>
+  <div class="matgrid"><div><small>노즐</small><b>${esc(l.noz)}℃</b></div><div><small>베드</small><b>${esc(l.bed)}℃</b></div><div><small>속도</small><b>${esc(l.speed)}</b></div></div>
+  ${l.memo?`<p class="small" style="margin:0">${esc(l.memo)}</p>`:''}
+  <div class="btnrow"><button class="btn ghost" data-logdel="${l.id}">기록 삭제</button>${l.ok?'':`<button class="btn primary" data-logdiag="${l.id}">이 기록으로 진단하기</button>`}</div>`); }
+function logListHTML(n){ const logs = logsOf().slice().sort((a,b)=>b.ts-a.ts), okN = logs.filter(l=>l.ok).length;
+  return `<div class="logsum"><span><b class="mono">${logs.length}</b>건 기록</span><span>성공률 <b class="mono">${logs.length?Math.round(okN/logs.length*100):0}%</b></span><span>${[...new Set(logs.map(l=>l.mat))].map(esc).join(' · ')||'—'}</span></div>
+  ${logs.length?`<div class="loglist">${logs.slice(0,n||99).map(l=>`<button class="logrow" data-log="${l.id}">${l.img?`<img src="${l.img}" alt="">`:`<span class="ph">${ic('camera','sm')}</span>`}
+    <span><b>${esc(l.title)}</b><small>${esc(logDate(l.ts))} · ${esc(l.mat)} · 노즐 ${esc(l.noz)}℃ · 베드 ${esc(l.bed)}℃</small></span><span class="tag ${l.ok?'ok':'bad'}">${l.ok?'성공':esc(SHORT[l.sym]||'실패')}</span></button>`).join('')}</div>`
+  :`<p class="note" style="margin:0">아직 기록이 없어요.</p>`}`; }
+function interestHTML(){ const me = interests(), pu = PURPOSES.find(x=>x[0]===me.purpose), maxN = Math.max(1,...me.kinds.map(x=>x.n));
+  return `<div class="card sec full interest">
+    <div class="sechead"><h2>PrintMate가 기억하는 나</h2><span class="tag">${ic('check','sm')}이 기기에만 저장 (Private)</span></div>
+    <div class="icols">
+      <div class="iax"><span class="ilab">① 출력 목적 <i>직접 선택</i></span><b>${pu?esc(pu[1]):'아직 안 골랐어요'}</b><button class="mini-btn" data-onb>바꾸기 ›</button></div>
+      <div class="iax"><span class="ilab">② 주로 만드는 것 <i>출력 기록 ${me.logs.length}건에서 추정</i></span>
+        ${me.kinds.length?me.kinds.map(x=>`<div class="ibar"><span>${esc(x.l)}${x.chosen?' <em>선택</em>':''}</span><i><b style="width:${x.n/maxN*100}%"></b></i><span class="mono">${x.n}</span></div>`).join(''):'<span class="note">출력 기록을 남기면 채워져요</span>'}</div>
+      <div class="iax"><span class="ilab">③ 행동 신호 <i>자동 감지</i></span>
+        ${me.signals.length?me.signals.map(([i,t,m])=>`<div class="isig">${ic(i,'sm')}<span>${esc(t)}<small>→ ${esc(m)}</small></span></div>`).join(''):'<span class="note">글을 저장하거나 견적을 만들면 감지해요</span>'}</div>
+    </div>
+    <p class="note" style="margin:0">이 세 가지로 <b>진단 때 내 성공 기록과 비교</b>하고, 대시보드의 <b>자주 생기는 증상</b>과 커뮤니티의 <b>관심사 맞춤 아이디어</b>를 골라요.</p>
+  </div>`; }
+function ideaHTML(){ const picks = ideaPicks(), me = interests(); if(!picks.length) return '';
+  return `<section class="sec ideas" aria-label="관심사 맞춤 아이디어"><div class="sechead"><h2>관심사 맞춤 아이디어</h2><span class="note">재현 가능 · 저장률 높음 · 최근 글 중 2개 이상</span></div>
+  <div class="ideagrid">${picks.map(({p,crit,why})=>{ const g = +(String((p.settings.find(x=>/사용량|개당 사용량/.test(x[0]))||[])[1]||'').replace(/\D/g,''))||0, h = hoursOf((p.settings.find(x=>/시간/.test(x[0]))||[])[1]);
+    const showCost = (me.purpose==='biz'||me.bizSignal) && g && h;
+    return `<button class="idea" data-open="${p.id}">${thumb(p,120,uid())}<span class="ib"><b>${esc(p.title)}</b>${why?`<span class="note iwhy">${ic('spark','sm')}${esc(why)}</span>`:''}
+      <span class="chips">${crit.map(([l,ok,d])=>`<span class="tag ${ok?'ok':''}" title="${esc(d)}">${ok?'✓ ':''}${esc(l)}</span>`).join('')}</span>
+      ${showCost?`<span class="note">팔아 본다면 · 예상 원가 <b class="mono">${won(unitCostOf(g,h))}</b>/개</span>`:''}</span></button>`; }).join('')}</div></section>`; }
+
 st = load();
 let photoURL = null;
 const allPosts = () => st.posts.concat(SEED);
@@ -809,7 +969,7 @@ function thumb(p, H, uid){
 let uidN = 0; const uid = () => (++uidN);
 
 /* ---------- shell ---------- */
-const TABS = [['home','대시보드'],['community','커뮤니티'],['fix','문제해결'],['cost','원가계산'],['prep','출력준비']];
+const TABS = [['home','대시보드'],['community','커뮤니티'],['fix','문제해결'],['cost','원가계산'],['prep','내 출력']];
 function renderNav(){ $('#nav').innerHTML = `<button class="navbrand" data-tab="home" aria-label="PrintMate 대시보드로 이동"><img src="printmate-assets/printmate-logo.png" alt="PrintMate"></button>`
   + TABS.map(([k,l])=>`<button data-tab="${k}" ${st.tab===k?'aria-current="page"':''}>${ic(k)}<span>${l}</span></button>`).join('')
   + `<button class="navme" data-tab="me" ${st.tab==='me'?'aria-current="page"':''}><span class="meav">S</span><span>메이커 스튜디오<small>내 정보 · 프린터 ${st.printers.length}대</small></span></button><p class="navfoot">AI 진단은 규칙 기반 시연이에요. 기록은 이 브라우저에만 저장돼요.</p>`; }
@@ -856,11 +1016,11 @@ function viewHome(v){
         <span style="flex:1;min-width:0;text-align:left"><b style="display:block;font-size:16px">출력이 이상한가요?</b><span class="note">AI 코치 ${coachVersion()} · 같은 기종 사용자가 실제로 고친 방법부터 추천</span></span>
         ${ic('chev')}
       </button>
-      <div class="chips" aria-label="자주 생기는 증상으로 바로 진단">${watchSyms(st.profile&&st.profile.uses).map(k=>`<button class="chip" data-quick="${k}">${SHORT[k]}</button>`).join('')}<button class="chip" data-tab="fix">다른 증상 ›</button></div>
+      <div class="chips" aria-label="자주 생기는 증상으로 바로 진단">${watchSyms(profUses()).map(k=>`<button class="chip" data-quick="${k}">${SHORT[k]}</button>`).join('')}<button class="chip" data-tab="fix">다른 증상 ›</button></div>
     </div>
     <div class="grid2">
       <button class="card tile" data-tab="cost"><small>원가계산</small><b class="mono">${won(r.unit)}</b><span class="note">${esc(st.cost.mat)} · ${esc(st.cost.g)}g 개당 견적 · 저장 ${st.quotes.length}건</span></button>
-      <button class="card tile" data-tab="prep"><small>출력준비</small><b class="mono">${doneN}/${list.length}</b><span class="note">${esc(st.prepMat)} 체크리스트</span><span class="prog" style="margin-top:6px"><i style="width:${doneN/list.length*100}%"></i></span></button>
+      <button class="card tile" data-tab="prep"><small>내 출력 기록</small><b class="mono">${logsOf().length}건</b><span class="note">성공률 ${logsOf().length?Math.round(logsOf().filter(l=>l.ok).length/logsOf().length*100):0}% · 최근 ${esc(logsOf().slice().sort((a,b)=>b.ts-a.ts)[0]?logsOf().slice().sort((a,b)=>b.ts-a.ts)[0].title:'—')}</span></button>
     </div>
     </div>
   </div>`;
@@ -924,6 +1084,7 @@ function viewCommunity(v){
   </div>
   <div class="pad" style="display:flex;flex-direction:column;gap:12px">
     ${st.feed==='rec'&&!st.q.trim()?`<section class="sec hot" id="hot" aria-label="오늘의 핫한 글"></section>`:''}
+    ${st.feed==='rec'&&!st.q.trim()?ideaHTML():''}
     ${st.feed==='rec'?`<div class="banner">${ic('spark','sm')}<span><b>${esc(pr?pr.model:'내 프린터')}</b> 사용자가 해결한 사례를 먼저 보여드려요</span></div>`:''}
     <div id="feed"></div>
   </div>`;
@@ -1256,9 +1417,11 @@ function drawDiag(){
       <div class="condbar"><span class="note">반영한 조건</span>
         <button class="tag" data-cond aria-label="프린터 바꾸기">${esc(d.printer)}${ic('edit','sm')}</button><button class="tag" data-cond aria-label="소재 바꾸기">${esc(d.mat)}${ic('edit','sm')}</button><button class="tag warn" data-cond aria-label="증상 바꾸기">${esc(SHORT[d.sym])}${ic('edit','sm')}</button>
         ${ans?`<button class="tag info" data-cond>${esc(ans[0])}${ic('edit','sm')}</button>`:''}
+        ${memoryFor(d).n?`<span class="tag ok">${ic('check','sm')}내 기록 ${memoryFor(d).n}건</span>`:''}
         ${photoURL?`<span class="tag ok">${ic('check','sm')}사진 반영</span>`:`<label class="tag bad" for="photoIn" style="cursor:pointer">${ic('camera','sm')}사진 없음 · 올리기</label>`}</div>
       ${conf.why.length?`<p class="note" style="margin:0">확신도를 올리려면: ${esc(conf.why.map(w=>({'사진 없음':'출력물 사진 올리기','추가 질문 미응답':'아래 질문에 답하기','후보 점수가 비슷함':'원인을 하나씩 확인해 보기'})[w]).join(' · '))}. AI는 원인을 추정할 뿐, 확정하지는 못해요.</p>`:''}
     </div>
+    ${memoryHTML(d)}
     <div class="card sec">
       <div class="sechead"><h2 style="display:flex;align-items:center;gap:6px">${ic('spark','sm')}AI 코치</h2><span class="tag ok mono">${coachVersion()}</span></div>
       <p class="small muted" style="margin:0">${all.phase==='init'?'아직 내 피드백이 없어서 <b>제조사 가이드라인</b>을 가장 크게 반영했어요.':`내 피드백 ${myFb}건이 쌓여서 <b>사용자 피드백</b>을 가장 크게 반영했어요.`}</p>
@@ -1317,26 +1480,27 @@ function watchSyms(uses){ const out=[]; USES.filter(u=>(uses||[]).includes(u[0])
 let onbDraft = null;
 // one wide page: inputs on the left, and on the right only what the user gets from those inputs (updates live)
 function onbHTML(){
-  const c = onbDraft, m = MAT[c.mat], useNames = USES.filter(u=>c.uses.includes(u[0])).map(u=>u[1]);
+  const c = onbDraft, m = MAT[c.mat], useNames = KINDS.filter(u=>c.uses.includes(u[0])).map(u=>u[1]), cu = c.uses.concat(c.purpose==='biz'||c.purpose==='edu'?[c.purpose]:[]);
   const cases = allPosts().filter(p=>p.type==='case'&&p.printer===c.printer), solved = cases.reduce((a,p)=>a+solvedCount(p),0);
   const get = [
     ['spark','원인 순위와 그 이유',`${c.printer} · ${c.mat} 기준으로 원인 후보를 순서대로, 왜 그 순서인지와 함께`],
     ['community','같은 기종 해결 사례', cases.length ? `${c.printer} 사용자가 실제로 고친 사례 ${cases.length}건 · ${solved.toLocaleString('ko-KR')}명 해결` : `아직 ${c.printer} 사례가 적어서, 비슷한 기종 사례로 먼저 보여드려요`],
     ['prep',`${c.mat} 권장 설정`,`노즐 ${m.nozzle}℃ · 베드 ${m.bed}℃ · 냉각 팬 ${m.fan} · 건조 ${m.dry}`],
-    ['fix','먼저 챙길 문제', c.uses.length ? `${useNames.join(' · ')} 출력에서 자주 생기는 문제` : '왼쪽에서 주로 출력하는 것을 고르면 맞춰 드려요', c.uses.length ? watchSyms(c.uses) : []]];
-  if(c.uses.includes('biz')) get.push(['cost','견적서 · 세금계산서','원가를 계산하면 견적서를 자동으로 만들고, 세금계산서로 바로 바꿔요']);
+    ['fix','먼저 챙길 문제', c.uses.length ? `${useNames.join(' · ')} 출력에서 자주 생기는 문제` : '왼쪽에서 주로 출력하는 것을 고르면 맞춰 드려요', cu.length ? watchSyms(cu) : []]];
+  if(c.purpose==='biz') get.push(['cost','견적서 · 세금계산서','원가를 계산하면 견적서를 자동으로 만들고, 세금계산서로 바로 바꿔요']);
   // "content prepared for your machine": solved records + related community posts + matching hot posts (shown with its breakdown)
   const rel = p => p.printer===c.printer || p.mat===c.mat;
   const cnt = {records: allPosts().filter(p=>p.type==='case'&&rel(p)).reduce((a,p)=>a+solvedCount(p),0) + Object.values(FB_PRIOR).flat().reduce((a,v)=>a+v[0],0),
-    posts: allPosts().filter(rel).length, hot: HOT.filter(h=>rel(h)||(h.uses||[]).some(u=>c.uses.includes(u))).length};
+    posts: allPosts().filter(rel).length, hot: HOT.filter(h=>rel(h)||(h.uses||[]).some(u=>cu.includes(u))).length};
   cnt.total = cnt.records + cnt.posts + cnt.hot;
-  return `<div class="sheethead"><h2 class="onbhook">사진 한 장으로 망한 출력물 진단</h2><button class="x" data-close aria-label="닫기">${ic('x','sm')}</button></div>
+  return `<div class="sheethead"><h2 class="onbhook">내 출력을 기억하는 3D 프린팅 코치</h2><button class="x" data-close aria-label="닫기">${ic('x','sm')}</button></div>
   <div class="onbwrap">
     <div class="sec onbin">
       <div><h2 style="margin:0;font-size:20px">내 출력 환경을 알려주세요</h2><p class="note" style="margin:4px 0 0">한 번만 입력하면 진단과 추천에 계속 반영돼요. 나중에 바꿀 수도 있어요.</p></div>
       <div class="sec"><h2>프린터</h2><div class="chips">${PRINTERS.map(p=>`<button class="chip" data-opr="${p}" aria-pressed="${c.printer===p}">${p}</button>`).join('')}</div></div>
       <div class="sec"><h2>주로 쓰는 소재</h2><div class="chips">${Object.keys(MAT).map(p=>`<button class="chip" data-omt="${p}" aria-pressed="${c.mat===p}">${p}</button>`).join('')}</div></div>
-      <div class="sec"><h2>주로 출력하는 것 <span class="note" style="font-weight:500">여러 개 고를 수 있어요</span></h2><div class="chips">${USES.map(([k,l])=>`<button class="chip" data-ouse="${k}" aria-pressed="${c.uses.includes(k)}">${l}</button>`).join('')}</div></div>
+      <div class="sec"><h2>출력 목적</h2><div class="chips">${PURPOSES.map(([k,l])=>`<button class="chip" data-opur="${k}" aria-pressed="${c.purpose===k}">${l}</button>`).join('')}</div></div>
+      <div class="sec"><h2>주로 출력하는 것 <span class="note" style="font-weight:500">여러 개 · 출력 기록이 쌓이면 자동으로 보정돼요</span></h2><div class="chips">${KINDS.map(([k,l])=>`<button class="chip" data-ouse="${k}" aria-pressed="${c.uses.includes(k)}">${l}</button>`).join('')}</div></div>
     </div>
     <div class="sec onbout" aria-live="polite">
       <div class="onbtotal"><span>${esc(c.printer)} · ${esc(c.mat)} 사용자를 위해 준비된 콘텐츠</span><b class="mono">${cnt.total.toLocaleString('ko-KR')}개</b>
@@ -1346,10 +1510,10 @@ function onbHTML(){
       <p class="note" style="margin:0">AI는 원인을 추정할 뿐 확정하지는 못해요.</p>
     </div>
   </div>
-  <div class="btnrow"><button class="btn ghost" data-close>나중에 할게요</button><button class="btn primary" id="onbDone" ${c.uses.length?'':'disabled'}>${c.uses.length?'시작하기':'주로 출력하는 것을 1개 이상 골라 주세요'}</button></div>`;
+  <div class="btnrow"><button class="btn ghost" data-close>나중에 할게요</button><button class="btn primary" id="onbDone" ${c.uses.length&&c.purpose?'':'disabled'}>${c.uses.length&&c.purpose?'시작하기':'출력 목적과 주로 출력하는 것을 골라 주세요'}</button></div>`;
 }
 function openOnboard(){ st.onboarded = true; save(); const p = st.profile||{};
-  onbDraft = {printer:p.printer||st.diag.printer, mat:p.mat||st.diag.mat, uses:(p.uses||[]).slice()};
+  onbDraft = {printer:p.printer||st.diag.printer, mat:p.mat||st.diag.mat, uses:(p.uses||[]).filter(k=>KINDS.some(x=>x[0]===k)), purpose:purposeOf()};
   openSheet(onbHTML(), w=>w.querySelector('.sheet').classList.add('wide')); }
 
 /* ---------- cost ---------- */
@@ -1649,7 +1813,12 @@ function viewPrep(v){
       <div class="small muted" style="display:flex;align-items:center;gap:6px"><span class="dot"></span>온라인 · ${esc(pr.model)} <span class="note">(연결 시연)</span></div></div>
   </div>
   <div class="pad split">
-    <div class="main"><div class="card job">
+    <div class="main"><div class="card sec" id="logCard">
+      <div class="sechead"><h2>출력 기록</h2><button class="btn primary" id="logAdd" style="height:38px;padding:0 14px">${ic('plus','sm')}기록 남기기</button></div>
+      <p class="note" style="margin:0">평소 출력을 남겨 두면, 문제가 생겼을 때 내 성공 기록과 비교해서 진단해요.</p>
+      ${logListHTML()}
+    </div>
+    <div class="card job">
       <div class="gc"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="var(--faint)" stroke-width="1.6"><path d="M8 34h32M12 28h24M16 22h16M20 16h8"/></svg></div>
       <div style="min-width:0"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">0901_케이블클립_plate_2.3mf</div>
         <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="pct">100<span style="font-size:14px">%</span></span><span style="color:var(--accent-text);font-weight:600">성공</span></div>
@@ -1680,10 +1849,15 @@ function viewMe(v){
   <div class="profile pad"><div class="bigav">S<i>LV 14</i></div><div style="min-width:0"><h2>메이커 스튜디오</h2><p>@maker_studio · 소규모 출력 외주</p><p class="mono">${st.printers.length} 프린터 · ${st.posts.length} 게시물</p></div></div>
   <div class="pad mecols">
     <div class="card quick full">
-      <div><b>${st.printed}</b><small>출력 기록</small></div>
+      <div><b>${logsOf().length}</b><small>출력 기록</small></div>
       <div><b>${savedList.length}</b><small>저장한 글</small></div>
       <div><b>${contrib}</b><small>해결 기여</small></div>
       <div><b>${st.quotes.length}</b><small>저장 견적</small></div>
+    </div>
+    ${interestHTML()}
+    <div class="card sec">
+      <div class="sechead"><h2>최근 출력 기록</h2><button class="more" data-tab="prep">전체 ${ic('chev','sm')}</button></div>
+      ${logListHTML(3)}
     </div>
     <div class="card sec">
       <div class="sechead"><h2>저장한 글</h2><button class="more" data-gofeed="saved">전체 ${ic('chev','sm')}</button></div>
@@ -1744,11 +1918,27 @@ document.addEventListener('click', e=>{
   if(t.id==='condApply'){ const d=st.diag, c=condDraft, changed = c.sym!==d.sym||c.printer!==d.printer||c.mat!==d.mat;
     Object.assign(d,{sym:c.sym,printer:c.printer,mat:c.mat,when:c.when,ran:true}); if(changed) resetFb(); save(); closeSheet(); viewFix($('#view'));
     const o=$('#diagOut'); if(o) o.scrollIntoView({block:'start'}); toast('조건을 바꿔 다시 진단했어요'); return; }
-  if(t.id==='onbOpen'){ openOnboard(); return; }
+  if(t.id==='onbOpen'||ds.onb!==undefined){ openOnboard(); return; }
   if(ds.opr){ onbDraft.printer=ds.opr; swapSheet(onbHTML()); return; }
   if(ds.omt){ onbDraft.mat=ds.omt; swapSheet(onbHTML()); return; }
+  if(ds.opur){ onbDraft.purpose=ds.opur; swapSheet(onbHTML()); return; }
+  if(t.id==='logAdd'){ openLogForm(st.prepMat); return; }
+  if(ds.logadd!==undefined){ openLogForm(ds.logadd||st.prepMat); return; }
+  if(ds.log){ openLog(ds.log); return; }
+  if(ds.lok!==undefined){ readLogInputs(); logDraft.ok = ds.lok==='1'; if(logDraft.ok) logDraft.sym=null; swapSheet(logFormHTML()); return; }
+  if(ds.lsym){ readLogInputs(); logDraft.sym=ds.lsym; swapSheet(logFormHTML()); return; }
+  if(ds.lmat){ readLogInputs(); logDraft.mat=ds.lmat; swapSheet(logFormHTML()); return; }
+  if(ds.lkind){ readLogInputs(); logDraft.kind=ds.lkind; swapSheet(logFormHTML()); return; }
+  if(t.id==='logSave'){ readLogInputs(); const c=logDraft; if(!c.title.trim()){ $('#logTitle').focus(); toast('무엇을 출력했는지 적어 주세요'); return; }
+    if(!c.ok && !c.sym){ toast('어떤 문제였는지 골라 주세요'); return; }
+    const l={id:'l'+Date.now(), ts:Date.now(), title:c.title.trim(), mat:c.mat, kind:c.kind, ok:c.ok, sym:c.ok?null:c.sym, noz:+c.noz||0, bed:+c.bed||0, speed:+c.speed||0, img:c.img, memo:c.memo};
+    logsOf().unshift(l); save(); closeSheet();
+    if(!l.ok){ Object.assign(st.diag,{sym:l.sym, mat:l.mat, ran:true}); resetFb(); save(); go('fix'); toast('기록했어요. 내 성공 기록과 비교해서 진단할게요'); }
+    else { render(); toast('기록했어요. 다음 진단 때 근거로 쓸게요'); } return; }
+  if(ds.logdel){ st.logs = logsOf().filter(l=>l.id!==ds.logdel); save(); closeSheet(); render(); toast('기록을 삭제했어요'); return; }
+  if(ds.logdiag){ const l=logsOf().find(x=>x.id===ds.logdiag); if(l){ Object.assign(st.diag,{sym:l.sym, mat:l.mat, ran:true}); resetFb(); save(); closeSheet(); go('fix'); } return; }
   if(ds.ouse){ const u=onbDraft.uses, i=u.indexOf(ds.ouse); if(i<0) u.push(ds.ouse); else u.splice(i,1); swapSheet(onbHTML()); return; }
-  if(t.id==='onbDone'){ const d=st.diag, c=onbDraft; st.profile={printer:c.printer, mat:c.mat, uses:c.uses.slice()};
+  if(t.id==='onbDone'){ const d=st.diag, c=onbDraft; st.profile={printer:c.printer, mat:c.mat, uses:c.uses.slice(), purpose:c.purpose};
     if(d.printer!==c.printer||d.mat!==c.mat){ d.printer=c.printer; d.mat=c.mat; d.ran=false; resetFb(); }
     save(); closeSheet(); go('fix'); toast(`${d.printer} · ${d.mat} 기준으로 코칭할게요`); return; }
   if(t.id==='runDiag'){ st.diag.ran=true; save(); t.innerHTML=ic('spark','sm')+'증상과 사례를 비교하는 중…'; t.disabled=true;
@@ -1807,7 +1997,7 @@ document.addEventListener('click', e=>{
   if(ds.pmat){ st.prepMat=ds.pmat; save(); viewPrep($('#view')); return; }
   if(ds.pcheck){ const m=st.prepMat; st.checks[m]=st.checks[m]||{}; st.checks[m][ds.pcheck]=!st.checks[m][ds.pcheck]; save(); const y=$('#scroll').scrollTop; viewPrep($('#view')); $('#scroll').scrollTop=y; return; }
   if(t.id==='pReset'){ st.checks[st.prepMat]={}; save(); viewPrep($('#view')); return; }
-  if(t.id==='pGo'){ st.printed++; st.checks[st.prepMat]={}; save(); viewPrep($('#view')); toast('준비 완료. 출력 기록에 남겼어요'); return; }
+  if(t.id==='pGo'){ st.printed++; st.checks[st.prepMat]={}; save(); viewPrep($('#view')); toast('준비 완료. 출력이 끝나면 결과를 기록해 주세요'); openLogForm(st.prepMat); return; }
   if(ds.use){ st.activePrinter=ds.use; save(); viewMe($('#view')); toast('사용 중인 프린터를 바꿨어요'); return; }
   if(ds.gofeed){ st.feed=ds.gofeed; go('community'); return; }
   if(t.id==='resetAsk'){ $('#resetBox').innerHTML=`<p class="small" style="margin:0 0 8px">저장, 좋아요, 견적, 내 글이 모두 지워져요.</p><div class="btnrow"><button class="btn ghost" id="resetNo">취소</button><button class="btn primary" id="resetYes" style="background:var(--bad);color:#fff">초기화</button></div>`; return; }
@@ -1830,6 +2020,7 @@ document.addEventListener('input', e=>{
 document.addEventListener('change', e=>{
   const t=e.target;
   if(t.id==='afterIn' && t.files[0]){ if(afterURL) URL.revokeObjectURL(afterURL); afterURL=URL.createObjectURL(t.files[0]); drawDiag(); }
+  if(t.id==='logImg' && t.files[0] && logDraft){ readLogInputs(); const u=URL.createObjectURL(t.files[0]); thumbOf(u).then(d=>{ logDraft.img=d; URL.revokeObjectURL(u); swapSheet(logFormHTML()); }); }
   if(t.id==='photoIn' && t.files[0]){ if(photoURL) URL.revokeObjectURL(photoURL); photoURL=URL.createObjectURL(t.files[0]); viewFix($('#view')); }
   if(t.id==='prSel'){ st.activePrinter=t.value; save(); viewPrep($('#view')); }
   if(t.dataset.biz==='reg'||t.dataset.d==='buyer.reg'){ t.value=bizFmt(t.value); t.dispatchEvent(new Event('input',{bubbles:true})); }
