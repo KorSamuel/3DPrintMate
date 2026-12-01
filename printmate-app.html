@@ -651,7 +651,8 @@ const MAT = {
   ASA:{nozzle:'240–260',bed:'90–110',fan:'0–30%',enc:'필수',dry:'80℃ · 4h',price:32000,note:'자외선에 강해 야외 부품에 적합해요. ABS와 같은 들뜸 대책이 필요해요.'},
   TPU:{nozzle:'210–230',bed:'30–50',fan:'50–100%',enc:'열어두기',dry:'55℃ · 8h',price:38000,note:'유연 소재라 느리게 출력해야 해요. 리트랙션은 최소로 줄이세요.'}
 };
-const IMG = {spaghetti:'printmate-assets/spaghetti.jpg',underext:'printmate-assets/underext.jpg',extruder:'printmate-assets/extruder.jpg'};
+const IMG = {spaghetti:'printmate-assets/spaghetti.jpg',underext:'printmate-assets/underext.jpg',extruder:'printmate-assets/extruder.jpg',
+  stringingClips:'printmate-assets/stringing-clips.jpg',gearCube:'printmate-assets/gear-cube.jpg',brackets:'printmate-assets/brackets.jpg',absWarp:'printmate-assets/abs-warp.jpg',firstLayer:'printmate-assets/first-layer.jpg',spiralVase:'printmate-assets/spiral-vase.jpg',layerShift:'printmate-assets/layer-shift.jpg',asaHousing:'printmate-assets/asa-housing.jpg',tpuTangle:'printmate-assets/tpu-tangle.jpg',thinWallGaps:'printmate-assets/thin-wall-gaps.jpg',heatCreep:'printmate-assets/heat-creep.jpg',tugboat:'printmate-assets/tugboat.jpg'};
 const SYM = {
   spaghetti:{label:'실 뭉치(스파게티)가 됐어요',hint:'출력물이 떨어지고 공중에 실을 뿜어요',img:IMG.spaghetti,causes:[
     {t:'출력 도중 출력물이 바닥에서 떨어짐',w:3,fix:'첫 층 접착부터 점검하세요. 베드를 IPA로 닦고 브림 5mm를 추가하세요.'},
@@ -676,28 +677,28 @@ const SYM = {
     {t:'툴헤드 커넥터 접촉 불량',w:1,fix:'전원을 끄고 툴헤드 보드의 히터·서미스터·팬 커넥터가 끝까지 꽂혔는지 확인하세요.'},
     {t:'필라멘트 습기·지름 불균일',w:1,mat:{PETG:1,TPU:1},fix:'필라멘트를 건조하고, 다른 스풀로 바꿔 같은 증상이 나는지 확인하세요.'},
     {t:'리트랙션 과다로 녹은 필라멘트가 역류',w:1,mat:{PLA:1},fix:'리트랙션 길이를 줄이고(직결식 0.8mm 이하), 리트랙션 횟수 제한을 켜세요.'}]},
-  adhesion:{label:'첫 층이 바닥에 안 붙어요',hint:'시작하자마자 떨어지거나 노즐에 딸려와요',shape:'lift',causes:[
+  adhesion:{label:'첫 층이 바닥에 안 붙어요',hint:'시작하자마자 떨어지거나 노즐에 딸려와요',img:IMG.firstLayer,ai:1,shape:'lift',causes:[
     {t:'첫 층 노즐 높이가 높음',w:3,fix:'자동 레벨링을 다시 실행하고 Z 오프셋을 0.02mm씩 낮춰 테스트하세요.'},
     {t:'베드 표면의 기름·먼지',w:3,fix:'IPA(이소프로필 알코올)로 베드를 닦고 출력면을 손으로 만지지 마세요.'},
     {t:'베드 온도가 소재보다 낮음',w:2,mat:{PETG:1,ABS:1,ASA:1},fix:'소재 권장 베드 온도로 올리세요.'},
     {t:'첫 층 속도가 너무 빠름',w:1,fix:'첫 층 속도를 30mm/s 이하로 낮추세요.'},
     {t:'베드 수평이 맞지 않음',w:2,fix:'자동 레벨링을 다시 하고, 수동 레벨링 기종은 네 모서리를 종이 한 장 간격으로 맞추세요.'},
     {t:'베드 시트 마모·소재와 안 맞는 시트',w:1,mat:{PETG:1},fix:'표면이 매끈해진 시트는 교체하고, PETG는 텍스처 PEI나 이형제를 쓰세요.'}]},
-  warping:{label:'모서리가 들떠요',hint:'바닥은 붙었는데 가장자리가 휘어 올라와요',shape:'warp',causes:[
+  warping:{label:'모서리가 들떠요',hint:'바닥은 붙었는데 가장자리가 휘어 올라와요',img:IMG.absWarp,ai:1,shape:'warp',causes:[
     {t:'외부 바람·온도차 (인클로저 없음)',w:2,mat:{ABS:3,ASA:3},fix:'문을 닫고 챔버를 예열한 뒤 출력하세요. 에어컨 바람을 피하세요.'},
     {t:'냉각 팬이 너무 강함',w:1,mat:{ABS:2,ASA:2,PETG:1},fix:'팬 속도를 소재 권장값으로 낮추세요.'},
     {t:'접지 면적 부족',w:2,fix:'브림 5–8mm를 추가하거나 모서리에 마우스 이어를 붙이세요.'},
     {t:'베드 온도 부족',w:2,fix:'베드 온도를 5℃씩 올려 보세요.'},
     {t:'베드 표면 접착력 부족',w:1,fix:'IPA로 베드를 닦고, 필요하면 딱풀·이형제를 얇게 바르세요.'},
     {t:'모서리가 날카롭고 길이가 긴 모델',w:1,fix:'모서리를 둥글게 바꾸거나 모델을 나눠서 출력하세요.'}]},
-  stringing:{label:'실처럼 거미줄이 생겨요',hint:'출력물 사이에 머리카락 같은 실이 남아요',shape:'towers',causes:[
+  stringing:{label:'실처럼 거미줄이 생겨요',hint:'출력물 사이에 머리카락 같은 실이 남아요',img:IMG.stringingClips,ai:1,shape:'towers',causes:[
     {t:'필라멘트가 습기를 먹음',w:2,mat:{PETG:3,TPU:3},fix:'소재 권장 온도로 건조하세요. 출력 중 딱딱 튀는 소리가 나면 거의 확실해요.'},
     {t:'노즐 온도가 높음',w:2,fix:'노즐 온도를 5℃씩 내려 보세요.'},
     {t:'리트랙션 길이·속도 부족',w:2,mat:{TPU:-2},fix:'리트랙션을 0.2mm씩 늘려 테스트하세요. TPU는 예외로 줄여야 해요.'},
     {t:'이동 속도가 느림',w:1,fix:'이동 속도를 올리고 "벽 넘지 않기(Avoid crossing walls)"를 켜세요.'},
     {t:'노즐 끝 잔여물',w:1,fix:'예열한 상태에서 황동 브러시로 노즐 끝을 닦으세요.'},
     {t:'와이프·코스팅 설정 꺼짐',w:1,fix:'슬라이서에서 와이프(wipe)와 코스팅(coasting)을 켜 보세요.'}]},
-  layershift:{label:'층이 옆으로 밀려요',hint:'중간부터 계단처럼 어긋나요',shape:'shift',causes:[
+  layershift:{label:'층이 옆으로 밀려요',hint:'중간부터 계단처럼 어긋나요',img:IMG.layerShift,ai:1,shape:'shift',causes:[
     {t:'벨트 장력 부족',w:3,fix:'X·Y 벨트 장력을 점검하고 제조사 가이드대로 조이세요.'},
     {t:'속도·가속도가 너무 높음',w:2,fix:'가속도를 20% 낮춰서 다시 출력해 보세요.'},
     {t:'노즐이 출력물에 걸림',w:2,mat:{ABS:1,ASA:1},fix:'들뜸을 먼저 잡고, Z-hop(이동 시 노즐 들기)을 켜세요.'},
@@ -708,31 +709,31 @@ const SYM = {
 const THUMB_COLORS = ['#3FAE63','#E8833A','#4A86E8','#D9534F','#8E6CCF','#E4B33B','#3BB5B0','#5B6770'];
 
 const SEED = [
-  {id:'c1',type:'case',fixes:[0,1,2],title:'PETG 거미줄, 건조하고 리트랙션 0.8mm로 해결',author:'layer_line',printer:'A1 mini',mat:'PETG',sym:'stringing',likes:412,solved:38,shape:'towers',color:'#3BB5B0',bg:'#E3F1EF',h:230,
+  {id:'c1',type:'case',fixes:[0,1,2],title:'PETG 거미줄, 건조하고 리트랙션 0.8mm로 해결',author:'layer_line',printer:'A1 mini',mat:'PETG',sym:'stringing',likes:412,solved:38,img:IMG.stringingClips,shape:'towers',color:'#3BB5B0',bg:'#E3F1EF',h:230,
    problem:'케이블 클립 여러 개를 한 판에 뽑으면 사이사이에 머리카락 같은 실이 잔뜩 생겼어요.',cause:'개봉한 지 3주 된 필라멘트가 습기를 먹었고, 노즐 온도도 높았어요.',solution:'65℃로 8시간 건조한 뒤 노즐 온도를 245℃에서 235℃로 내리고 리트랙션을 0.8mm로 늘렸어요.',settings:[['노즐','235℃'],['리트랙션','0.8mm'],['이동 속도','300mm/s'],['건조','65℃ · 8h']]},
   {id:'c8',type:'case',fixes:[0],title:'밤새 출력했더니 스파게티 뭉치, 원인은 들뜬 바닥',author:'night_shift',printer:'A1 mini',mat:'PLA',sym:'spaghetti',likes:466,solved:41,img:IMG.spaghetti,h:250,
    problem:'자기 전에 건 타워 모델이 아침에 보니 실 뭉치로 변해 있었어요.',cause:'중간쯤 출력물이 바닥에서 떨어져 노즐이 허공에 계속 압출했어요. 바닥 면적이 좁은 모델이었어요.',solution:'브림 6mm를 추가하고 베드를 IPA로 닦았어요. 긴 출력은 스파게티 감지(AI 모니터링)를 켜 두어요.',settings:[['브림','6mm'],['베드','65℃'],['첫 층 속도','25mm/s'],['감지','스파게티 감지 켜기']]},
-  {id:'m1',type:'model',title:'프린트 인 플레이스 기어 큐브',author:'gearhead',printer:'P1S',mat:'PLA',likes:637,shape:'gear',color:'#E8833A',bg:'#F6EBDD',h:200,
+  {id:'m1',type:'model',title:'프린트 인 플레이스 기어 큐브',author:'gearhead',printer:'P1S',mat:'PLA',likes:637,img:IMG.gearCube,shape:'gear',color:'#E8833A',bg:'#F6EBDD',h:200,
    desc:'조립 없이 한 번에 출력되는 회전 기어 큐브. 공차 0.3mm 기준으로 설계했어요.',settings:[['소재','PLA'],['레이어','0.16mm'],['인필','15%'],['서포트','필요 없음'],['예상 시간','2h 40m'],['사용량','46g']]},
-  {id:'k1',type:'collab',title:'PETG 브래킷 200개 소량 외주 구해요 (2주 납기)',author:'한빛목공',printer:'—',mat:'PETG',likes:58,shape:'bracket',color:'#5B6770',bg:'#E7EAEC',h:190,
+  {id:'k1',type:'collab',title:'PETG 브래킷 200개 소량 외주 구해요 (2주 납기)',author:'한빛목공',printer:'—',mat:'PETG',likes:58,img:IMG.brackets,shape:'bracket',color:'#5B6770',bg:'#E7EAEC',h:190,
    desc:'원목 선반에 들어가는 고정 브래킷입니다. 도면과 STL 있어요. 서울 성수 근처 직접 수령 가능하면 좋아요.',settings:[['수량','200개'],['소재','PETG 블랙'],['납기','2주'],['지역','서울 성동구'],['개당 사용량','18g'],['개당 시간','35m']],qty:200,grams:18,hours:0.58},
-  {id:'c2',type:'case',fixes:[0,1,2],title:'ABS 모서리 들뜸, 챔버 예열과 브림 8mm로 잡았어요',author:'abs_or_die',printer:'P1S',mat:'ABS',sym:'warping',likes:357,solved:29,shape:'warp',color:'#D9534F',bg:'#F5E4E2',h:200,
+  {id:'c2',type:'case',fixes:[0,1,2],title:'ABS 모서리 들뜸, 챔버 예열과 브림 8mm로 잡았어요',author:'abs_or_die',printer:'P1S',mat:'ABS',sym:'warping',likes:357,solved:29,img:IMG.absWarp,shape:'warp',color:'#D9534F',bg:'#F5E4E2',h:200,
    problem:'150mm 길이 하우징 양쪽 끝이 3mm 넘게 들떴어요.',cause:'문을 열어 둔 상태였고 팬이 40%로 돌고 있었어요.',solution:'문을 닫고 베드 100℃로 10분 챔버 예열, 팬 10%, 브림 8mm를 추가했어요.',settings:[['베드','100℃'],['팬','10%'],['브림','8mm'],['챔버 예열','10분']]},
-  {id:'c3',type:'case',fixes:[1],title:'첫 층이 안 붙던 이유는 손자국이었어요',author:'newbie_maker',printer:'A1',mat:'PLA',sym:'adhesion',likes:288,solved:54,shape:'lift',color:'#3FAE63',bg:'#E4F2E6',h:180,
+  {id:'c3',type:'case',fixes:[1],title:'첫 층이 안 붙던 이유는 손자국이었어요',author:'newbie_maker',printer:'A1',mat:'PLA',sym:'adhesion',likes:288,solved:54,img:IMG.firstLayer,shape:'lift',color:'#3FAE63',bg:'#E4F2E6',h:180,
    problem:'출력 시작 1분 만에 첫 줄이 노즐에 말려 올라왔어요. 레벨링은 매번 했어요.',cause:'판을 꺼낼 때 손으로 잡은 자리에 유분이 남아 있었어요.',solution:'주방세제로 판을 씻고 말린 뒤 IPA로 마무리했어요. 이후로는 가장자리만 잡아요.',settings:[['베드','60℃'],['첫 층 속도','30mm/s'],['청소','세제 → IPA']]},
-  {id:'m2',type:'model',title:'나선 꽃병 (꽃병 모드 전용)',author:'vase_mode',printer:'A1',mat:'PLA',likes:521,shape:'vase',color:'#8E6CCF',bg:'#ECE6F5',h:250,
+  {id:'m2',type:'model',title:'나선 꽃병 (꽃병 모드 전용)',author:'vase_mode',printer:'A1',mat:'PLA',likes:521,img:IMG.spiralVase,shape:'vase',color:'#8E6CCF',bg:'#ECE6F5',h:250,
    desc:'벽 한 겹으로 출력하는 꽃병. 실크 PLA로 뽑으면 광택이 예뻐요. 물은 담지 마세요.',settings:[['소재','PLA (실크 추천)'],['모드','Spiral vase'],['노즐','0.6mm 추천'],['예상 시간','1h 50m'],['사용량','62g']]},
-  {id:'c4',type:'case',fixes:[0,1],title:'K1 고속 출력 중 층 밀림, 벨트 장력 조정',author:'speedrun3d',printer:'K1',mat:'PLA',sym:'layershift',likes:196,solved:17,shape:'shift',color:'#4A86E8',bg:'#E3ECF8',h:200,
+  {id:'c4',type:'case',fixes:[0,1],title:'K1 고속 출력 중 층 밀림, 벨트 장력 조정',author:'speedrun3d',printer:'K1',mat:'PLA',sym:'layershift',likes:196,solved:17,img:IMG.layerShift,shape:'shift',color:'#4A86E8',bg:'#E3ECF8',h:200,
    problem:'높이 40mm쯤에서 출력물이 Y축 방향으로 2mm 밀렸어요.',cause:'Y축 벨트가 느슨해져 고가속 구간에서 이가 건너뛰었어요.',solution:'벨트 장력을 재조정하고 가속도를 20,000에서 12,000mm/s²로 낮췄어요.',settings:[['가속도','12,000mm/s²'],['Z-hop','0.4mm'],['벨트','장력 재조정']]},
-  {id:'k2',type:'collab',title:'ASA 시제품 하우징 출력 파트너 찾습니다',author:'메디팩토리',printer:'—',mat:'ASA',likes:41,shape:'box',color:'#E4B33B',bg:'#F5EEDC',h:180,
+  {id:'k2',type:'collab',title:'ASA 시제품 하우징 출력 파트너 찾습니다',author:'메디팩토리',printer:'—',mat:'ASA',likes:41,img:IMG.asaHousing,shape:'box',color:'#E4B33B',bg:'#F5EEDC',h:180,
    desc:'야외용 센서 하우징 시제품 10세트. 표면 후가공(샌딩)까지 가능하신 분을 찾아요. 반복 발주 예정이에요.',settings:[['수량','10세트'],['소재','ASA 화이트'],['납기','3주'],['지역','경기 성남'],['세트당 사용량','140g'],['세트당 시간','7h']],qty:10,grams:140,hours:7},
-  {id:'c5',type:'case',fixes:[1],title:'TPU가 익스트루더에서 엉킴, 속도 25mm/s로 해결',author:'flex_lab',printer:'P1S',mat:'TPU',sym:'clog',likes:143,solved:12,shape:'clog',color:'#E8833A',bg:'#F7EBE0',h:210,
+  {id:'c5',type:'case',fixes:[1],title:'TPU가 익스트루더에서 엉킴, 속도 25mm/s로 해결',author:'flex_lab',printer:'P1S',mat:'TPU',sym:'clog',likes:143,solved:12,img:IMG.tpuTangle,shape:'clog',color:'#E8833A',bg:'#F7EBE0',h:210,
    problem:'폰 케이스 출력 중 압출이 멈추고 기어에서 딸깍 소리가 났어요.',cause:'기본 프로파일 속도가 TPU에는 너무 빨라 필라멘트가 기어 사이에서 꺾였어요.',solution:'출력 속도 25mm/s, 리트랙션 끄기, AMS를 거치지 않고 외부 스풀로 직결했어요.',settings:[['속도','25mm/s'],['리트랙션','끄기'],['급지','외부 스풀']]},
-  {id:'c6',type:'case',fixes:[2,1],title:'얇은 벽에 생긴 구멍, 유량 보정으로 해결',author:'calibrate_me',printer:'MK4',mat:'PETG',sym:'underext',likes:174,solved:21,shape:'gaps',color:'#3FAE63',bg:'#E4F2E6',h:220,
+  {id:'c6',type:'case',fixes:[2,1],title:'얇은 벽에 생긴 구멍, 유량 보정으로 해결',author:'calibrate_me',printer:'MK4',mat:'PETG',sym:'underext',likes:174,solved:21,img:IMG.thinWallGaps,shape:'gaps',color:'#3FAE63',bg:'#E4F2E6',h:220,
    problem:'꽃병 벽 사이로 빛이 비치고 군데군데 구멍이 났어요.',cause:'유량 비율이 0.92로 낮게 잡혀 있었어요.',solution:'유량 보정 테스트를 출력해 0.98로 맞추고, 노즐 온도를 240℃로 올렸어요.',settings:[['유량','0.98'],['노즐','240℃'],['벽 선 수','3']]},
-  {id:'c7',type:'case',fixes:[0],title:'X1C에서 PLA 압출이 멈춤, 원인은 챔버 열',author:'closed_door',printer:'X1C',mat:'PLA',sym:'clog',likes:221,solved:26,shape:'clog',color:'#4A86E8',bg:'#E3ECF8',h:200,
+  {id:'c7',type:'case',fixes:[0],title:'X1C에서 PLA 압출이 멈춤, 원인은 챔버 열',author:'closed_door',printer:'X1C',mat:'PLA',sym:'clog',likes:221,solved:26,img:IMG.heatCreep,shape:'clog',color:'#4A86E8',bg:'#E3ECF8',h:200,
    problem:'여름에 긴 출력을 하면 2시간쯤 지나 압출이 끊겼어요.',cause:'문과 상단 덮개를 닫은 채 PLA를 출력해 히트브레이크까지 열이 올라왔어요.',solution:'상단 유리 덮개를 열고 출력했어요. 이후 같은 증상이 없어요.',settings:[['덮개','상단 개방'],['챔버','35℃ 이하'],['노즐','215℃']]},
-  {id:'m3',type:'model',title:'보트 캘리브레이션 모델',author:'calibrate_me',printer:'A1 mini',mat:'PLA',likes:298,shape:'boat',color:'#D9534F',bg:'#F5E4E2',h:190,
+  {id:'m3',type:'model',title:'보트 캘리브레이션 모델',author:'calibrate_me',printer:'A1 mini',mat:'PLA',likes:298,img:IMG.tugboat,shape:'boat',color:'#D9534F',bg:'#F5E4E2',h:190,
    desc:'오버행, 브릿지, 작은 구멍을 한 번에 점검하는 테스트 모델. 새 소재를 쓰기 전에 뽑아 보세요.',settings:[['소재','PLA'],['레이어','0.2mm'],['인필','10%'],['예상 시간','45m'],['사용량','14g']]}
 ];
 
@@ -1144,7 +1145,7 @@ function viewFix(v){
     <p class="note" style="margin:-6px 0 0;text-align:center">사진은 이 기기에서만 보이고 서버로 전송되지 않아요</p>
     <div class="card sec">
       <div class="step"><b>1</b>어떤 증상과 비슷한가요</div>
-      <div class="symgrid">${Object.entries(SYM).map(([k,s])=>`<button class="sym" data-dsym="${k}" aria-pressed="${d.sym===k}"><span class="symimg">${symImg(k,150)}${s.img?'<span class="phtag">실제 사진</span>':''}</span><span class="symtx"><strong>${s.label}</strong><span>${s.hint}</span></span></button>`).join('')}</div>
+      <div class="symgrid">${Object.entries(SYM).map(([k,s])=>`<button class="sym" data-dsym="${k}" aria-pressed="${d.sym===k}"><span class="symimg">${symImg(k,150)}${s.img?`<span class="phtag">${s.ai?'AI 생성 이미지':'실제 사진'}</span>`:''}</span><span class="symtx"><strong>${s.label}</strong><span>${s.hint}</span></span></button>`).join('')}</div>
     </div>
     <div class="card sec">
       <div class="step"><b>2</b>장비와 소재</div>
