@@ -1,10 +1,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrintMate</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@700;800;900&family=Silkscreen&display=swap">
+<link rel="preload" href="printmate-assets/fonts/NanumSquareNeo-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Font: NanumSquare Neo (variable, wght 100–900) for every text style. Subset to KS X 1001 Hangul + Latin + symbols. */
+@font-face{font-family:"NanumSquare Neo";src:url("printmate-assets/fonts/NanumSquareNeo-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* Layout: responsive web app. Wide screens: left sidebar + centered content up to 1180px with two-column pages. Phones: bottom tab bar, single column. */
 /* Theme: Nintendo.com 2001 DESIGN.md (DESIGN-nintendo-2001.md) — periwinkle "console chrome" canvas, beveled plates, carbon halftone command layer,
    warm colors only for action (orange = forward/submit, amber = tools/badges, gold = nav words). Light only. */
@@ -19,10 +19,8 @@
   --bevel:inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 #3D4F97;
   --halftone:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0 / 4px 4px;
   --grad:linear-gradient(180deg,#ACACE7,#8BA1D4);
-  --sans:Arial,"Apple SD Gothic Neo","Malgun Gothic","IBM Plex Sans KR",sans-serif;
-  --display:"Archivo Black","Arial Black","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
-  --pixel:"Silkscreen",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --font:"NanumSquare Neo","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --sans:var(--font); --display:var(--font); --pixel:var(--font); --mono:var(--font);
   --r-xl:10px; --r-lg:6px; --r-md:4px; --r-sm:2px;
   color-scheme:light;
 }
@@ -85,7 +83,7 @@ svg.i.sm{width:16px;height:16px}
 .titlebar p{margin:4px 0 0;color:var(--muted);font-size:14px}
 .searchrow{display:flex;align-items:center;gap:10px}
 .logo{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;flex:none}
-.logo svg{width:20px;height:20px}
+
 .search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 14px;height:42px;color:var(--faint);min-width:0}
 .search input{border:0;outline:0;background:none;flex:1;min-width:0;color:var(--ink)}
 .bell{position:relative;width:40px;height:40px;display:grid;place-items:center;color:var(--ink)}
@@ -392,7 +390,7 @@ details.biz summary .note{font-weight:500}
 .mini-btn{font-size:12.5px;font-weight:600;color:var(--accent-text);padding:4px 0}
 .paperwrap{background:#E4E6F0;border-radius:var(--r-md);padding:12px;overflow:hidden}
 /* paper: shared by preview and print, always black on white */
-.paper{background:#fff;color:#111;font-family:"Apple SD Gothic Neo","Malgun Gothic","IBM Plex Sans KR",sans-serif;font-size:11px;line-height:1.4;padding:30px 28px;width:760px;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.paper{background:#fff;color:#111;font-family:var(--font);font-size:11px;line-height:1.4;padding:30px 28px;width:760px;box-shadow:0 2px 14px rgba(0,0,0,.18)}
 .paper table{width:100%;border-collapse:collapse;table-layout:fixed;color:inherit;font-size:inherit;line-height:inherit}
 .paper td,.paper th{border:1px solid #555;padding:5px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;font-weight:400;text-align:left}
 .paper th{background:#E8EEF7;font-weight:700;text-align:center}
@@ -533,9 +531,11 @@ body,.frame{background:var(--canvas)}
 .navme small,.nav .navfoot{color:var(--sky)!important}
 .nav .navfoot{font-size:10.5px}
 .nav .navbrand{color:#fff}
-.logo{background:#fff;border:2px solid var(--red);border-radius:999px;width:46px}
-.logo svg{stroke:var(--red)!important}
-.nav .navbrand .logo{width:46px;height:30px}
+.logo{background:none;border:0;border-radius:var(--r-md);width:38px;height:38px;padding:0}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.nav .navbrand{padding:4px 8px 18px!important;background:none!important;box-shadow:none!important;border-radius:var(--r-sm)}
+.nav .navbrand img{display:block;width:176px;height:auto}
+.nav .navbrand:hover img{filter:brightness(1.12)}
 .quote{background:var(--halftone),var(--carbon);color:#fff;border-radius:var(--r-md);box-shadow:0 2px 0 var(--chrome);border-top:3px solid var(--amber)}
 .quote .lbl{color:var(--amber);opacity:1;font-weight:700;letter-spacing:.5px}
 .quote .big{color:#fff}
@@ -799,7 +799,7 @@ let uidN = 0; const uid = () => (++uidN);
 
 /* ---------- shell ---------- */
 const TABS = [['home','대시보드'],['community','커뮤니티'],['fix','문제해결'],['cost','원가계산'],['prep','출력준비']];
-function renderNav(){ $('#nav').innerHTML = `<div class="navbrand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 18h14M7 14h10M9 10h6M11 6h2"/></svg></span>PrintMate</div>`
+function renderNav(){ $('#nav').innerHTML = `<button class="navbrand" data-tab="home" aria-label="PrintMate 대시보드로 이동"><img src="printmate-assets/printmate-logo.png" alt="PrintMate"></button>`
   + TABS.map(([k,l])=>`<button data-tab="${k}" ${st.tab===k?'aria-current="page"':''}>${ic(k)}<span>${l}</span></button>`).join('')
   + `<button class="navme" data-tab="me" ${st.tab==='me'?'aria-current="page"':''}><span class="meav">S</span><span>메이커 스튜디오<small>내 정보 · 프린터 ${st.printers.length}대</small></span></button><p class="navfoot">AI 진단은 규칙 기반 시연이에요. 기록은 이 브라우저에만 저장돼요.</p>`; }
 function go(tab, opts){ st.tab = tab; save(); renderNav(); render(); $('#scroll').scrollTop = 0; if(opts&&opts.after) opts.after(); }
@@ -823,7 +823,7 @@ function viewHome(v){
   v.innerHTML = `
   <div class="top" style="padding-bottom:12px">
     <div class="searchrow">
-      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 18h14M7 14h10M9 10h6M11 6h2"/></svg></span>
+      <button class="logo" data-tab="home" aria-label="PrintMate 대시보드로 이동"><img src="printmate-assets/printmate-icon.png" alt=""></button>
       <div style="flex:1;min-width:0"><div class="hello">안녕하세요, 메이커 스튜디오님</div><div class="note">${esc(pr.name)} · ${esc(pr.model)} 연결됨</div></div>
       <button class="bell" aria-label="알림 3개" data-act="bell">${ic('bell')}<b>3</b></button>
       <button class="meav mob-only" data-tab="me" aria-label="내 정보">S</button>
@@ -905,7 +905,7 @@ function viewCommunity(v){
   v.innerHTML = `
   <div class="top">
     <div class="searchrow">
-      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 18h14M7 14h10M9 10h6M11 6h2"/></svg></span>
+      <button class="logo" data-tab="home" aria-label="PrintMate 대시보드로 이동"><img src="printmate-assets/printmate-icon.png" alt=""></button>
       <label class="search">${ic('search','sm')}<input id="q" type="search" placeholder="증상, 프린터, 소재로 검색" value="${esc(st.q)}" aria-label="커뮤니티 검색"></label>
       <button class="bell" aria-label="알림 3개" data-act="bell">${ic('bell')}<b>3</b></button>
     </div>
